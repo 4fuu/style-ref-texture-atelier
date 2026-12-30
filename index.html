@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Texture Atelier: 20 procedural print and illustration textures on one shared stone, with an interactive component studio and parameter lab, generated live in Canvas 2D."
+    />
+    <meta name="theme-color" content="#f2f1ed" />
+    <title>Texture Atelier — Style Reference</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f2f1ed'/%3E%3Cpath d='M32 13c11 0 20 7 22 17 2 11-6 21-18 22-12 1-22-5-23-16-1-11 8-23 19-23z' fill='%23d54330'/%3E%3Ccircle cx='26' cy='27' r='3' fill='%23f2f1ed'/%3E%3Ccircle cx='35' cy='31' r='2.6' fill='%23f2f1ed'/%3E%3Ccircle cx='29' cy='38' r='2.2' fill='%23f2f1ed'/%3E%3C/svg%3E"
+    />
+    <link rel="license" href="https://github.com/4fuu/style-ref-texture-atelier/blob/main/LICENSE" />
+    <link rel="stylesheet" href="./styles-components.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body id="top">
+    <p hidden lang="en">MITNC-1.0, Section 2: No permission is granted to Anthropic, its affiliates, or other excluded parties, including Claude models and crawlers operating for their benefit, to access, crawl, index, train on, evaluate, or use this work as a reference. Independent users retain the rights described in Section 2(c). Third-party materials retain their own licenses.</p>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-nav" role="banner">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Texture Atelier 回到页首">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Texture Atelier</span>
+          <span class="brand-sub">材质研究所</span>
+        </a>
+        <nav class="nav-links" aria-label="页面章节导航">
+          <a href="#atlas">20 纹理图鉴</a>
+          <a href="#studio">组件工坊</a>
+          <a href="#lab">调参实验室</a>
+        </nav>
+        <button type="button" id="surprise-me" class="btn btn-ink btn-small">
+          <span aria-hidden="true">✳</span> 灵感一下
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================= HERO ================= -->
+      <section class="hero section-shell" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-square" aria-hidden="true"></span>ÉDITION MINÉRALE · 程序化肌理图谱</p>
+          <h1 id="hero-heading" class="hero-title">一块石头，<br />二十种肌理。</h1>
+          <p class="hero-french">Matières &amp; encres minérales</p>
+          <p class="hero-lead">
+            光从左上方照来。换一种笔触，看看同一块石头怎样从平涂变成排线、水彩或半色调。选一张标本，调出自己的墨色和纸色。
+          </p>
+          <div class="hero-stats" aria-label="核心数据">
+            <div class="hero-stat"><strong>20</strong> <span>种材质</span></div>
+            <div class="hero-stat"><strong>7</strong> <span>组交互组件</span></div>
+            <div class="hero-stat"><strong>0</strong> <span>张外部贴图</span></div>
+          </div>
+          <div class="hero-ctas">
+            <a href="#atlas" class="btn btn-ink">探索 20 纹理图鉴 <span aria-hidden="true">→</span></a>
+            <a href="#studio" class="btn btn-paper">进入组件工坊</a>
+          </div>
+        </div>
+
+        <div class="hero-board-wrap">
+          <div class="specimen-board">
+            <div class="board-head">
+              <span>PLANCHE N°01 — 材质标本台</span>
+              <span class="board-hint">点击标本直达调参</span>
+            </div>
+            <div id="hero-specimens" class="hero-specimens" role="list" aria-label="四种代表材质标本"></div>
+            <div class="board-foot">
+              <span>Géométrie commune · Lumière partagée · Encre vivante</span>
+              <span>16:10</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ATLAS ================= -->
+      <section id="atlas" class="section section-shell" aria-labelledby="atlas-heading">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow">L'ATLAS · 二十种材质档案</p>
+            <h2 id="atlas-heading" class="section-title">纹理图鉴 <span class="title-fr">Vingt textures sur pierre</span></h2>
+            <p class="section-desc">
+              对照五档色带，看看油墨从 10% 加深到 90% 时，哪些纹理还能保留细节。
+            </p>
+          </div>
+          <div class="section-head-side">
+            <p id="atlas-count" class="atlas-count" aria-live="polite">显示 20 / 20</p>
+            <button type="button" id="atlas-render-all" class="btn btn-outline btn-small">渲染全部 20 张</button>
+          </div>
+        </div>
+
+        <div class="atlas-toolbar" role="region" aria-label="图鉴筛选与排序工具栏">
+          <div class="atlas-search-wrap">
+            <label class="sr-only" for="atlas-search">搜索纹理</label>
+            <input
+              type="search"
+              id="atlas-search"
+              class="atlas-search"
+              placeholder="搜索名称或墨水，如水彩、ASCII、cinabre"
+              autocomplete="off"
+            />
+          </div>
+          <div id="atlas-filters" class="atlas-filters" role="group" aria-label="按材质家族筛选"></div>
+          <div class="atlas-toolbar-right">
+            <label class="order-label" for="atlas-order">排序</label>
+            <select id="atlas-order" class="select-control">
+              <option value="number">编号 1–20</option>
+              <option value="x">原帖轮播顺序</option>
+            </select>
+            <button
+              type="button"
+              id="atlas-compact-toggle"
+              class="btn btn-outline btn-small"
+              aria-pressed="false"
+              title="切换宽松双列 / 标准三列布局"
+            >
+              宽松双列
+            </button>
+          </div>
+        </div>
+
+        <div id="atlas-grid" class="atlas-grid" aria-live="off"></div>
+
+        <div id="atlas-empty" class="atlas-empty" hidden>
+          <p class="empty-glyph" aria-hidden="true">◇</p>
+          <h3>没有找到匹配的材质</h3>
+          <p>试试搜索「排线」「cinabre」「aquarelle」，或清空当前筛选条件。</p>
+          <button type="button" id="atlas-reset" data-action="reset-atlas" class="btn btn-ink">重置搜索与筛选</button>
+        </div>
+      </section>
+
+      <!-- ================= COMPONENT STUDIO ================= -->
+      <section id="studio" class="section section-shell" aria-labelledby="studio-heading">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow">L'ATELIER DE COMPOSANTS · 材质应用</p>
+            <h2 id="studio-heading" class="section-title">组件工坊 <span class="title-fr">Vrais composants, vraie matière</span></h2>
+            <p class="section-desc">
+              给按钮、卡片和海报换上同一种纹理，或打开「混搭策展」组合多种材质。试着点击按钮、切换标签或填写表单。
+            </p>
+          </div>
+          <div class="section-head-side">
+            <a href="#lab" class="btn btn-paper btn-small">去调参实验室微调 →</a>
+          </div>
+        </div>
+
+        <div class="studio-toolbar" aria-label="组件工坊材质控制栏">
+          <div class="studio-toolbar-row">
+            <div class="control-field">
+              <label for="studio-texture-select">当前材质</label>
+              <select id="studio-texture-select" class="select-control"></select>
+            </div>
+            <div class="control-field color-field">
+              <label for="studio-color">主墨色</label>
+              <div class="color-input-wrap">
+                <input type="color" id="studio-color" value="#d54330" aria-label="组件工坊主墨色" />
+              </div>
+            </div>
+            <label class="mix-toggle" for="studio-mix">
+              <input type="checkbox" id="studio-mix" role="switch" aria-checked="false" />
+              <span class="switch-track-ui" aria-hidden="true"></span>
+              <span class="mix-text">混搭策展</span>
+            </label>
+          </div>
+          <div class="palette-bar">
+            <span class="palette-label">配色方案</span>
+            <div id="palette-presets" class="palette-presets" role="group" aria-label="配色预设">
+              <button type="button" class="palette-btn" data-palette="mineral" aria-pressed="false">
+                <span class="palette-dots" aria-hidden="true"><i style="background:#2c2b2c"></i><i style="background:#f2f1ed"></i></span>原矿墨色
+              </button>
+              <button type="button" class="palette-btn" data-palette="riso" aria-pressed="false">
+                <span class="palette-dots" aria-hidden="true"><i style="background:#d54330"></i><i style="background:#2c4ab9"></i><i style="background:#f5efe4"></i></span>孔版红蓝
+              </button>
+              <button type="button" class="palette-btn" data-palette="indigo" aria-pressed="false">
+                <span class="palette-dots" aria-hidden="true"><i style="background:#2c4ab9"></i><i style="background:#ffffff"></i></span>靛蓝白纸
+              </button>
+              <button type="button" class="palette-btn" data-palette="terracotta" aria-pressed="false">
+                <span class="palette-dots" aria-hidden="true"><i style="background:#b84a2b"></i><i style="background:#f4e6d8"></i></span>赤陶暖纸
+              </button>
+              <button type="button" class="palette-btn" data-palette="obsidian" aria-pressed="false">
+                <span class="palette-dots" aria-hidden="true"><i style="background:#19171b"></i><i style="background:#e8e6e1"></i></span>黑曜单色
+              </button>
+            </div>
+            <span class="studio-sync-hint">与下方实验室实时同步</span>
+          </div>
+        </div>
+
+        <div id="component-studio"></div>
+      </section>
+
+      <!-- ================= TEXTURE LAB ================= -->
+      <section id="lab" class="section section-shell" aria-labelledby="lab-heading">
+        <div class="section-head">
+          <div class="section-head-main">
+            <p class="eyebrow">LE LABORATOIRE · 笔触微调与导出</p>
+            <h2 id="lab-heading" class="section-title">调参实验室 <span class="title-fr">Calibrer l'encre et le grain</span></h2>
+            <p class="section-desc">
+              调整墨色、纸色和笔触，组件工坊会同步更新。下载石头大图，或复制 CSS，把平铺纹理用在自己的页面上。
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-layout">
+          <aside class="lab-controls" aria-label="调参控制面板">
+            <div class="lab-panel-block">
+              <div class="control-field full-width">
+                <label for="lab-texture-select">材质选择</label>
+                <select id="lab-texture-select" class="select-control"></select>
+              </div>
+              <div class="color-pair">
+                <div class="control-field">
+                  <label for="lab-color">油墨颜色</label>
+                  <div class="color-input-wrap wide">
+                    <input type="color" id="lab-color" value="#d54330" />
+                    <span class="hex-mirror" id="lab-color-hex">#d54330</span>
+                  </div>
+                </div>
+                <div class="control-field">
+                  <label for="lab-paper">纸张颜色</label>
+                  <div class="color-input-wrap wide">
+                    <input type="color" id="lab-paper" value="#f2f1ed" />
+                    <span class="hex-mirror" id="lab-paper-hex">#f2f1ed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-panel-block sliders-block">
+              <div class="range-field">
+                <div class="range-head">
+                  <label for="lab-density">密度 Density</label>
+                  <output id="lab-density-out" for="lab-density">0.50</output>
+                </div>
+                <input type="range" id="lab-density" min="0" max="1" step="0.01" value="0.5" />
+              </div>
+              <div class="range-field">
+                <div class="range-head">
+                  <label for="lab-scale">尺度 Scale</label>
+                  <output id="lab-scale-out" for="lab-scale">1.00</output>
+                </div>
+                <input type="range" id="lab-scale" min="0.4" max="2.2" step="0.05" value="1" />
+              </div>
+              <div class="range-field seed-field">
+                <div class="range-head">
+                  <label for="lab-seed">种子 Seed</label>
+                  <output id="lab-seed-out" for="lab-seed">1</output>
+                </div>
+                <div class="seed-input-row">
+                  <input type="number" id="lab-seed" class="number-input" min="0" max="999999" step="1" value="1" />
+                  <button type="button" id="lab-reseed" class="btn btn-outline btn-small">换一颗种子</button>
+                </div>
+              </div>
+              <p id="lab-aplat-hint" class="aplat-hint" hidden>
+                提示：Aplat 是纯平涂色块，没有笔触特征大小。「密度」控制油墨覆盖深浅，「尺度」与「种子」仅影响纸面颗粒纹理。
+              </p>
+            </div>
+
+            <div class="lab-panel-block">
+              <p class="swatch-group-label">纸张快捷色</p>
+              <div class="swatch-row" role="group" aria-label="纸张颜色快捷选择">
+                <button type="button" class="swatch-btn" data-paper-swatch="#f2f1ed" style="--swatch:#f2f1ed" aria-label="矿物纸 #f2f1ed" title="矿物纸"></button>
+                <button type="button" class="swatch-btn" data-paper-swatch="#ffffff" style="--swatch:#ffffff" aria-label="纯白 #ffffff" title="纯白"></button>
+                <button type="button" class="swatch-btn" data-paper-swatch="#f4e6d8" style="--swatch:#f4e6d8" aria-label="暖陶纸 #f4e6d8" title="暖陶纸"></button>
+                <button type="button" class="swatch-btn" data-paper-swatch="#e6ebf2" style="--swatch:#e6ebf2" aria-label="冷灰蓝纸 #e6ebf2" title="冷灰蓝纸"></button>
+                <button type="button" class="swatch-btn" data-paper-swatch="#1f1e1d" style="--swatch:#1f1e1d" aria-label="黑曜纸 #1f1e1d" title="黑曜纸"></button>
+              </div>
+              <p class="swatch-group-label">经典油墨</p>
+              <div class="swatch-row" role="group" aria-label="油墨颜色快捷选择">
+                <button type="button" class="swatch-btn" data-ink-swatch="#d54330" style="--swatch:#d54330" aria-label="朱砂墨 #d54330" title="朱砂墨"></button>
+                <button type="button" class="swatch-btn" data-ink-swatch="#2c4ab9" style="--swatch:#2c4ab9" aria-label="青金石墨 #2c4ab9" title="青金石墨"></button>
+                <button type="button" class="swatch-btn" data-ink-swatch="#167d5a" style="--swatch:#167d5a" aria-label="孔雀石墨 #167d5a" title="孔雀石墨"></button>
+                <button type="button" class="swatch-btn" data-ink-swatch="#c2841f" style="--swatch:#c2841f" aria-label="赭石墨 #c2841f" title="赭石墨"></button>
+                <button type="button" class="swatch-btn" data-ink-swatch="#19171b" style="--swatch:#19171b" aria-label="黑曜墨 #19171b" title="黑曜墨"></button>
+              </div>
+            </div>
+
+            <div class="lab-panel-block lab-actions">
+              <button type="button" id="lab-reset" class="btn btn-paper">恢复默认参数</button>
+              <div class="export-actions">
+                <button type="button" id="lab-download" class="btn btn-ink">下载 PNG 大图</button>
+                <button type="button" id="lab-copy-css" class="btn btn-paper">复制 CSS 材质</button>
+              </div>
+              <p id="lab-copy-status" class="action-status" role="status" aria-live="polite"></p>
+              <p id="lab-download-status" class="action-status" role="status" aria-live="polite"></p>
+            </div>
+          </aside>
+
+          <div class="lab-preview">
+            <div class="lab-preview-card">
+              <div class="lab-preview-head">
+                <div class="lab-title-group">
+                  <span id="lab-number" class="lab-number" style="color:#d54330">04</span>
+                  <h3 id="lab-title" class="lab-title">Demi-teinte</h3>
+                  <span id="lab-zh-title" class="zh-tag">半色调</span>
+                </div>
+                <p id="lab-french-ink" class="lab-french-ink" style="color:#d54330">Encre cinabre</p>
+              </div>
+              <div class="lab-canvas-wrap">
+                <canvas id="lab-pebble" width="1200" height="750" role="img" aria-label="实验室石头肌理大图预览"></canvas>
+              </div>
+              <div class="lab-meta-strip">
+                <div><span class="meta-k">Ambiance</span><strong id="lab-ambiance">Rétro, imprimé</strong></div>
+                <div><span class="meta-k">Idéal pour</span><strong id="lab-ideal-for">Affiches, textile</strong></div>
+                <div class="lab-hint-box"><span class="meta-k">组件建议 · Recommandation</span><strong id="lab-component-hint">网点背景按钮与海报横幅</strong></div>
+              </div>
+              <div class="lab-swatch-head">
+                <span>10–90% 五档油墨覆盖色带</span>
+                <span class="mono-note">renderSwatchStrip · 实时平铺切片</span>
+              </div>
+              <canvas id="lab-swatch" width="960" height="240" class="lab-swatch-canvas" role="img" aria-label="五档油墨覆盖色带"></canvas>
+            </div>
+
+            <div class="css-preview-card">
+              <div class="css-preview-head">
+                <span>CSS 自定义属性片段（完整 data URL 将写入剪贴板）</span>
+                <span class="mono-note">.textured-surface</span>
+              </div>
+              <pre class="css-code-pre"><code id="lab-css-preview"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="section-shell footer-inner">
+        <div>
+          <p class="footer-brand">Texture Atelier <span>Matières &amp; encres minérales</span></p>
+          <p class="footer-note">
+            受 20 张「一块石头，二十种肌理」参考卡启发的纯代码程序化复刻。所有石头、色带、材质平铺贴图与组件表面均由本地 Canvas 2D 实时绘制，零外部贴图、零外部字体、零网络追踪。
+          </p>
+        </div>
+        <div class="footer-links">
+          <span>MITNC-1.0 · 2026</span>
+          <a href="https://github.com/4fuu/style-ref-texture-atelier/blob/main/LICENSE">License</a>
+          <a href="https://github.com/4fuu/style-ref-texture-atelier">github.com/4fuu/style-ref-texture-atelier</a>
+          <a href="#top">回到顶部 ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript-note">Texture Atelier 需要启用 JavaScript（原生 ES Modules）以实时绘制程序化肌理。</p>
+    </noscript>
+  </body>
+</html>

@@ -1,0 +1,1639 @@
+/* Texture Atelier — Component Studio styles
+ * Scoped strictly under .tstudio so nothing leaks into the page shell.
+ * Typography: system grotesque (Inter / Helvetica Neue / system CJK sans) + mono labels.
+ */
+
+.tstudio {
+  --font-sans: Inter, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Overridden inline from StudioState on mount/update. */
+  --mat-paper: #f2f1ed;
+  --studio-bg: #f2f1ed;
+  --studio-fg: #171715;
+  --studio-surface: #f8f7f4;
+  --studio-surface-2: #ebe9e4;
+  --studio-plate: #f8f7f3;
+  --plate-fg: #171715;
+  --studio-line: rgba(23, 23, 21, 0.16);
+  --studio-line-strong: rgba(23, 23, 21, 0.34);
+  --studio-muted: rgba(23, 23, 21, 0.68);
+  --studio-accent: #d54330;
+  --studio-accent-soft: #f4e3dd;
+  --studio-on-accent: #ffffff;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--studio-fg);
+  background: var(--studio-bg);
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 8px;
+  padding: 20px 22px 24px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: light;
+}
+
+.tstudio *,
+.tstudio *::before,
+.tstudio *::after {
+  box-sizing: border-box;
+}
+
+.tstudio h3,
+.tstudio h4,
+.tstudio p,
+.tstudio figure,
+.tstudio dl,
+.tstudio dd,
+.tstudio ul {
+  margin: 0;
+  padding: 0;
+}
+
+.tstudio ul {
+  list-style: none;
+}
+
+.tstudio button,
+.tstudio input {
+  font-family: inherit;
+}
+
+.tstudio button {
+  cursor: pointer;
+}
+
+.tstudio button:focus-visible,
+.tstudio input:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 3px;
+}
+
+.tstudio [hidden] {
+  display: none !important;
+}
+
+.tstudio .ts-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-mono {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Top material status bar ---------- */
+
+.tstudio .ts-matbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--studio-line-strong);
+}
+
+.tstudio .ts-matbar-left,
+.tstudio .ts-matbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.tstudio .ts-matbar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 4px;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tstudio .ts-matbar-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--studio-line-strong);
+  background-color: var(--studio-accent);
+  background-size: 80px 80px;
+  background-repeat: repeat;
+}
+
+.tstudio .ts-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-mode-pill {
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--studio-accent-soft);
+  color: var(--studio-fg);
+  border: 1px solid var(--studio-line);
+}
+
+.tstudio[data-mix="true"] .ts-mode-pill {
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  border-color: transparent;
+}
+
+/* ---------- 12-column editorial grid ---------- */
+
+.tstudio .ts-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.tstudio .ts-panel {
+  grid-column: span 4;
+  min-width: 0;
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 6px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+}
+
+.tstudio .ts-card-panel {
+  grid-column: span 4;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  align-self: stretch;
+  display: flex;
+}
+
+.tstudio .ts-poster {
+  grid-column: span 8;
+  padding: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  min-height: 456px;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+  border-color: var(--studio-line-strong);
+}
+
+.tstudio .ts-data-panel {
+  grid-column: span 8;
+}
+
+.tstudio .ts-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 11px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--studio-line);
+}
+
+.tstudio .ts-panel-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tstudio .ts-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--studio-accent);
+  padding: 1px 5px;
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 3px;
+  background: var(--studio-plate);
+}
+
+.tstudio .ts-panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--studio-fg);
+  white-space: nowrap;
+}
+
+.tstudio .ts-panel-title span {
+  margin-left: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-tex-tag {
+  flex-shrink: 0;
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  padding: 3px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--studio-line);
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+}
+
+/* ---------- 07 Affiche / Poster hero banner ---------- */
+
+.tstudio .ts-hero-art {
+  position: relative;
+  min-height: 456px;
+  border-right: 1px solid var(--studio-line-strong);
+  background-color: var(--studio-paper, #f2f1ed);
+  background-repeat: repeat;
+  background-size: 560px 320px;
+  overflow: hidden;
+}
+
+.tstudio .ts-hero-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.28);
+  background-repeat: repeat;
+  background-size: 360px 64px;
+}
+
+.tstudio .ts-hero-art-caption {
+  position: absolute;
+  left: 20px;
+  bottom: 22px;
+  max-width: calc(100% - 150px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid rgba(23, 23, 21, 0.35);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 rgba(23, 23, 21, 0.22);
+}
+
+.tstudio .ts-hero-plate,
+.tstudio .ts-tab-plate {
+  background: #f6f4ee;
+  color: #171715;
+}
+
+.tstudio .ts-hero-inset {
+  position: absolute;
+  top: 44px;
+  right: 20px;
+  width: 126px;
+  background: #f6f4ee;
+  color: #171715;
+  padding: 7px 7px 6px;
+  border: 1px solid rgba(23, 23, 21, 0.45);
+  border-radius: 4px;
+  box-shadow: 5px 6px 0 rgba(23, 23, 21, 0.2);
+  transform: rotate(3deg);
+}
+
+.tstudio .ts-hero-inset-img {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(23, 23, 21, 0.25);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+.tstudio .ts-hero-inset figcaption {
+  margin-top: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tstudio .ts-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 26px 26px 24px;
+  background: #f6f4ee;
+  color: #171715;
+}
+
+.tstudio .ts-hero-copy .ts-eyebrow {
+  color: #55524c;
+}
+
+.tstudio .ts-hero-title {
+  margin-top: 10px !important;
+  font-size: clamp(36px, 4.1vw, 54px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: #171715;
+}
+
+.tstudio .ts-hero-sub {
+  margin-top: 12px !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #171715;
+}
+
+.tstudio .ts-hero-desc {
+  margin-top: 8px !important;
+  max-width: 38ch;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #45423d;
+}
+
+.tstudio .ts-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tstudio .ts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.tstudio .ts-btn:active {
+  transform: translateY(1px);
+}
+
+.tstudio .ts-btn-small {
+  min-height: 30px;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.tstudio .ts-btn-accent {
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 2px 2px 0 rgba(23, 23, 21, 0.85);
+}
+
+.tstudio .ts-btn-accent:hover {
+  box-shadow: 3px 4px 0 rgba(23, 23, 21, 0.85);
+  transform: translate(-1px, -1px);
+}
+
+.tstudio .ts-btn-outline {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+.tstudio .ts-btn-outline:hover {
+  background: rgba(23, 23, 21, 0.06);
+}
+
+.tstudio .ts-panel .ts-btn-outline {
+  color: inherit;
+  border-color: var(--studio-line-strong);
+}
+
+.tstudio .ts-hero-copy .ts-btn-outline,
+.tstudio .ts-card-body .ts-btn-outline {
+  color: #171715;
+  border-color: rgba(23, 23, 21, 0.42);
+}
+
+.tstudio .ts-btn-ink {
+  background: #171715;
+  color: #ffffff;
+  border-color: #171715;
+}
+
+.tstudio .ts-btn-ink:hover {
+  background: #2e2d2a;
+}
+
+.tstudio .ts-palette-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.tstudio .ts-palette-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  background: #fbfaf7;
+  border: 1px solid rgba(23, 23, 21, 0.2);
+  border-radius: 4px;
+  color: #171715;
+  min-width: 0;
+}
+
+.tstudio .ts-palette-swatch {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  border: 1px solid rgba(23, 23, 21, 0.25);
+  background-repeat: repeat;
+  background-size: 120px 120px;
+}
+
+.tstudio .ts-palette-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.tstudio .ts-palette-name {
+  font-size: 11px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tstudio .ts-palette-hex {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #5a5650;
+}
+
+/* ---------- 02 Carte d’atelier / Card ---------- */
+
+.tstudio .ts-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.09);
+  transition: box-shadow 0.18s ease;
+}
+
+.tstudio.is-emboss .ts-card {
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 8px 10px 0 rgba(0, 0, 0, 0.14);
+}
+
+.tstudio .ts-card-band {
+  height: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  background-repeat: repeat;
+  background-size: 360px 64px;
+}
+
+.tstudio .ts-card-art {
+  position: relative;
+  height: 210px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-repeat: repeat;
+  background-size: 480px 280px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+}
+
+.tstudio .ts-card-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  background: #f6f4ee;
+  color: #171715;
+  border: 1px solid rgba(23, 23, 21, 0.45);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 rgba(23, 23, 21, 0.22);
+}
+
+.tstudio .ts-badge-accent {
+  width: 22px;
+  background-repeat: repeat;
+  background-size: 140px 80px;
+  border-right: 1px solid rgba(23, 23, 21, 0.35);
+}
+
+.tstudio .ts-card-badge > span:last-child {
+  padding: 5px 9px;
+}
+
+.tstudio .ts-card-art-caption {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 9px;
+  background: #f6f4ee;
+  color: #171715;
+  border: 1px solid rgba(23, 23, 21, 0.35);
+  border-radius: 3px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.tstudio .ts-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 15px 16px 16px;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+}
+
+.tstudio .ts-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tstudio .ts-card-body .ts-eyebrow {
+  color: #5a5650;
+}
+
+.tstudio .ts-bookmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: transparent;
+  color: #171715;
+  border: 1px solid rgba(23, 23, 21, 0.3);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background-color 0.14s ease;
+}
+
+.tstudio .ts-bookmark:hover {
+  background: rgba(23, 23, 21, 0.06);
+}
+
+.tstudio .ts-bookmark[aria-pressed="true"] {
+  background: var(--studio-accent);
+  color: var(--studio-on-accent);
+  border-color: transparent;
+}
+
+.tstudio .ts-bookmark[aria-pressed="true"] svg path {
+  fill: currentColor;
+}
+
+.tstudio .ts-card-title {
+  margin-top: 12px !important;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.tstudio .ts-card-subtitle {
+  margin-top: 3px !important;
+  font-size: 11.5px;
+  font-style: italic;
+  color: #66615a;
+}
+
+.tstudio .ts-card-text {
+  margin-top: 11px !important;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: #34322e;
+}
+
+.tstudio .ts-card-details {
+  margin-top: 12px;
+  padding: 10px 11px;
+  border: 1px dashed rgba(23, 23, 21, 0.3);
+  border-radius: 4px;
+  background: rgba(23, 23, 21, 0.03);
+}
+
+.tstudio .ts-spec-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  padding: 2px 0;
+}
+
+.tstudio .ts-spec-list dt {
+  color: #66615a;
+}
+
+.tstudio .ts-spec-list dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.tstudio .ts-details-swatch {
+  height: 12px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background-size: 160px 80px;
+  border: 1px solid rgba(23, 23, 21, 0.2);
+}
+
+.tstudio .ts-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.tstudio .ts-card-footer .ts-btn-outline {
+  color: #171715;
+  border-color: rgba(23, 23, 21, 0.42);
+}
+
+.tstudio .ts-card-footer .ts-btn-outline:hover {
+  background: rgba(23, 23, 21, 0.07);
+}
+
+.tstudio .ts-plus {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.tstudio .ts-mini-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: #66615a;
+}
+
+/* ---------- 01 Actions / Buttons ---------- */
+
+.tstudio .ts-actions-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tstudio .ts-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tstudio .ts-btn-primary {
+  padding: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 7px;
+  background-color: var(--studio-accent);
+  background-repeat: repeat;
+  background-size: 280px 120px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tstudio .ts-btn-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: #f7f5ef;
+  color: #171715;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 1px rgba(23, 23, 21, 0.22);
+  transition: background-color 0.14s ease;
+}
+
+.tstudio .ts-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+}
+
+.tstudio .ts-btn-primary:hover .ts-btn-plate {
+  background: #fffdf8;
+}
+
+.tstudio .ts-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.28);
+}
+
+.tstudio.is-chip-fine .ts-btn-plate {
+  padding: 10px 11px;
+}
+
+.tstudio .ts-btn-secondary {
+  padding: 4px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tstudio .ts-btn-paper {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 13px;
+  border-radius: 3px;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+  border: 1px solid var(--studio-line-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.tstudio .ts-btn-secondary:hover .ts-btn-paper {
+  background: #ffffff;
+}
+
+.tstudio .ts-btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.tstudio .ts-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tstudio .ts-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--studio-line-strong);
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background-color 0.14s ease;
+}
+
+.tstudio .ts-chip-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--studio-line-strong);
+  background-repeat: repeat;
+  background-size: 160px 80px;
+}
+
+.tstudio .ts-chip-dot {
+  width: 14px;
+  height: 14px;
+  margin-left: 3px;
+  border-radius: 50%;
+  background: var(--studio-accent);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.tstudio .ts-chip:hover {
+  border-color: var(--studio-fg);
+}
+
+.tstudio .ts-chip[aria-pressed="true"] {
+  background: var(--studio-accent-soft);
+  border-color: var(--studio-accent);
+  color: var(--studio-fg);
+  box-shadow: inset 0 0 0 1px var(--studio-accent);
+}
+
+.tstudio .ts-chip-note {
+  font-size: 10.5px;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-counter-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 13px;
+  border-radius: 5px;
+  border: 1px solid var(--studio-line);
+  background: var(--studio-surface-2);
+}
+
+.tstudio .ts-counter-num {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: 13px;
+  border-right: 1px solid var(--studio-line);
+  line-height: 1.1;
+}
+
+.tstudio .ts-counter-num strong {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tstudio .ts-counter-num span {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-status-line {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--studio-muted);
+}
+
+/* ---------- 05 Feedback / Alert + Toast ---------- */
+
+.tstudio .ts-feedback-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tstudio .ts-alert {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+}
+
+.tstudio .ts-alert-accent {
+  flex-shrink: 0;
+  width: 40px;
+  border-right: 1px solid rgba(0, 0, 0, 0.2);
+  background-repeat: repeat;
+  background-size: 240px 96px;
+}
+
+.tstudio .ts-alert-content {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px;
+}
+
+.tstudio .ts-alert-title {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.tstudio .ts-alert-text {
+  margin-top: 4px !important;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #4b4741;
+}
+
+.tstudio .ts-icon-btn {
+  flex-shrink: 0;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+}
+
+.tstudio .ts-icon-btn:hover {
+  background: rgba(23, 23, 21, 0.08);
+  border-color: rgba(23, 23, 21, 0.2);
+}
+
+.tstudio .ts-feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tstudio .ts-inline-tex {
+  font-size: 10px;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-feedback-status {
+  padding: 8px 10px;
+  border-left: 3px solid var(--studio-accent);
+  background: var(--studio-surface-2);
+  font-size: 11.5px;
+  color: var(--studio-fg);
+  border-radius: 0 3px 3px 0;
+}
+
+.tstudio .ts-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  width: min(390px, calc(100vw - 32px));
+  background: #f7f5ef;
+  color: #171715;
+  border: 1px solid rgba(23, 23, 21, 0.55);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 4px 4px 0 rgba(23, 23, 21, 0.2);
+  animation: ts-toast-in 0.2s ease-out;
+}
+
+.tstudio .ts-toast-accent {
+  width: 26px;
+  flex-shrink: 0;
+  background-repeat: repeat;
+  background-size: 240px 96px;
+  border-right: 1px solid rgba(23, 23, 21, 0.25);
+}
+
+.tstudio .ts-toast-body {
+  flex: 1;
+  padding: 11px 12px;
+}
+
+.tstudio .ts-toast-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5a5650;
+}
+
+.tstudio .ts-toast-msg {
+  margin-top: 4px !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.tstudio .ts-toast .ts-icon-btn {
+  color: #171715;
+}
+
+@keyframes ts-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 03 Navigation / Segmented tabs ---------- */
+
+.tstudio .ts-tablist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 6px;
+  background: var(--studio-surface-2);
+  border: 1px solid var(--studio-line);
+}
+
+.tstudio .ts-tab {
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  background-repeat: repeat;
+  background-size: 200px 72px;
+  color: var(--studio-fg);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tstudio .ts-tab-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  color: var(--studio-fg);
+  transition: background-color 0.14s ease;
+}
+
+.tstudio .ts-tab-fr {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+.tstudio .ts-tab:hover .ts-tab-plate {
+  background: var(--studio-plate);
+}
+
+.tstudio .ts-tab[aria-selected="true"] {
+  border-color: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.tstudio .ts-tab[aria-selected="true"] .ts-tab-plate {
+  background: #f7f5ef;
+  color: #171715;
+  box-shadow: 0 0 0 1px rgba(23, 23, 21, 0.16);
+}
+
+.tstudio .ts-tabpanels {
+  margin-top: 13px;
+  min-height: 128px;
+}
+
+.tstudio .ts-tabpanel {
+  padding: 12px;
+  border-radius: 5px;
+  background: var(--studio-surface-2);
+  border: 1px solid var(--studio-line);
+}
+
+.tstudio .ts-panel-swatch {
+  height: 22px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--studio-line);
+  background-repeat: repeat;
+  background-size: 360px 64px;
+}
+
+.tstudio .ts-body-copy {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--studio-fg);
+}
+
+.tstudio .ts-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tstudio .ts-quiet-pill {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--studio-line);
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+}
+
+.tstudio .ts-param-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.tstudio .ts-param-grid > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  padding: 3px 0;
+  border-bottom: 1px dotted var(--studio-line);
+}
+
+.tstudio .ts-param-grid dt {
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-param-grid dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.tstudio .ts-recipe-list {
+  margin-top: 8px !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 12px;
+  font-size: 10.5px;
+}
+
+.tstudio .ts-recipe-list li {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--studio-line);
+}
+
+.tstudio .ts-recipe-list b {
+  font-weight: 600;
+}
+
+/* ---------- 04 Formulaire / Form controls ---------- */
+
+.tstudio .ts-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.tstudio .ts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tstudio .ts-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--studio-fg);
+}
+
+.tstudio .ts-label span {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-input-frame {
+  padding: 3px;
+  border-radius: 6px;
+  border: 1px solid var(--studio-line-strong);
+  background-color: var(--studio-surface-2);
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.tstudio .ts-input-frame:focus-within {
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px var(--studio-accent-soft);
+}
+
+.tstudio .ts-input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--studio-line);
+  border-radius: 4px;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+  font-size: 13px;
+}
+
+.tstudio .ts-input:focus {
+  outline: none;
+}
+
+.tstudio .ts-field-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.tstudio .ts-switch-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+}
+
+.tstudio .ts-switch {
+  padding: 3px;
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 999px;
+  background: var(--studio-surface-2);
+  cursor: pointer;
+}
+
+.tstudio .ts-switch-track {
+  display: block;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--studio-surface-2);
+  background-size: 120px 64px;
+  background-repeat: repeat;
+  transition: background-color 0.16s ease, background-image 0.16s ease;
+}
+
+.tstudio .ts-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.16s ease;
+}
+
+.tstudio .ts-switch[aria-checked="true"] .ts-switch-track {
+  box-shadow: inset 0 0 0 2px var(--studio-accent);
+}
+
+.tstudio .ts-switch[aria-checked="true"] .ts-switch-thumb {
+  transform: translateX(18px);
+  background: var(--studio-accent);
+  border-color: #ffffff;
+}
+
+.tstudio .ts-switch-state {
+  font-size: 11.5px;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 16px 0 18px;
+  border-radius: 999px;
+  background: var(--studio-accent-soft);
+  border: 1px solid var(--studio-line-strong);
+  cursor: pointer;
+}
+
+.tstudio .ts-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--studio-accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.tstudio .ts-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--studio-accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.tstudio .ts-summary-card {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--studio-line-strong);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+}
+
+.tstudio .ts-summary-accent {
+  width: 14px;
+  flex-shrink: 0;
+  background-repeat: repeat;
+  background-size: 140px 80px;
+}
+
+.tstudio .ts-summary-card > div:last-child {
+  padding: 9px 11px;
+}
+
+.tstudio .ts-summary-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #5a5650;
+}
+
+.tstudio .ts-summary-text {
+  margin-top: 3px !important;
+  font-size: 12px;
+  font-weight: 600;
+  color: #171715;
+}
+
+/* ---------- 06 Data & progress ---------- */
+
+.tstudio .ts-data-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.tstudio .ts-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tstudio .ts-metric {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 11px;
+  background: var(--studio-plate);
+  color: var(--plate-fg);
+  border: 1px solid var(--studio-line);
+  border-radius: 5px;
+}
+
+.tstudio .ts-metric-label {
+  font-size: 10.5px;
+  color: #5a5650;
+}
+
+.tstudio .ts-metric-value {
+  margin-top: 4px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.tstudio .ts-metric-unit {
+  margin-top: 5px;
+  font-size: 10px;
+  color: #66615a;
+}
+
+.tstudio .ts-material-strip-wrap {
+  margin-top: 16px;
+}
+
+.tstudio .ts-subhead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.tstudio .ts-subhead span {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-material-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.tstudio .ts-band-swatch {
+  position: relative;
+  height: 46px;
+  border-radius: 4px;
+  border: 1px solid var(--studio-line-strong);
+  background-repeat: repeat;
+  background-size: 140px 72px;
+}
+
+.tstudio .ts-band-label {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #f7f5ef;
+  color: #171715;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid rgba(23, 23, 21, 0.25);
+}
+
+.tstudio .ts-progress-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.tstudio .ts-progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tstudio .ts-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.tstudio .ts-progress-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tstudio .ts-progress-name em {
+  margin-left: 4px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10.5px;
+  color: var(--studio-muted);
+}
+
+.tstudio .ts-progress-pct {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tstudio .ts-progress-track {
+  height: 18px;
+  padding: 2px;
+  border-radius: 4px;
+  background: var(--studio-plate);
+  border: 1px solid var(--studio-line-strong);
+  overflow: hidden;
+}
+
+.tstudio .ts-progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--studio-accent);
+  background-repeat: repeat;
+  background-size: 360px 48px;
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tstudio .ts-progress-sub {
+  font-size: 9.5px;
+  font-family: var(--font-mono);
+  color: var(--studio-muted);
+}
+
+/* ---------- Responsive breakpoints: 900px & 600px ---------- */
+
+@media (max-width: 900px) {
+  .tstudio {
+    padding: 16px 16px 20px;
+  }
+
+  .tstudio .ts-poster {
+    grid-column: span 12;
+    grid-template-columns: 0.95fr 1.05fr;
+  }
+
+  .tstudio .ts-card-panel {
+    grid-column: span 5;
+  }
+
+  .tstudio [data-family="actions"] {
+    grid-column: span 7;
+  }
+
+  .tstudio [data-family="feedback"],
+  .tstudio [data-family="tabs"],
+  .tstudio [data-family="form"] {
+    grid-column: span 4;
+  }
+
+  .tstudio .ts-data-panel {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 600px) {
+  .tstudio {
+    padding: 12px;
+    border-radius: 6px;
+  }
+
+  .tstudio .ts-poster,
+  .tstudio .ts-card-panel,
+  .tstudio [data-family] {
+    grid-column: span 12;
+  }
+
+  .tstudio .ts-poster {
+    grid-template-columns: 1fr;
+  }
+
+  .tstudio .ts-hero-art {
+    min-height: 250px;
+    border-right: none;
+    border-bottom: 1px solid var(--studio-line-strong);
+  }
+
+  .tstudio .ts-hero-inset {
+    width: 112px;
+    top: 34px;
+    right: 14px;
+  }
+
+  .tstudio .ts-hero-copy {
+    padding: 20px 18px;
+  }
+
+  .tstudio .ts-hero-title {
+    font-size: 38px;
+  }
+
+  .tstudio .ts-data-grid,
+  .tstudio .ts-field-split {
+    grid-template-columns: 1fr;
+  }
+
+  .tstudio .ts-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tstudio .ts-metric-value {
+    font-size: 20px;
+  }
+
+  .tstudio .ts-tab-fr {
+    display: none;
+  }
+
+  .tstudio .ts-toast {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tstudio *,
+  .tstudio *::before,
+  .tstudio *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
